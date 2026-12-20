@@ -104,35 +104,6 @@ def roundOne():
     smallMotorRight.run_angle(1000,900,wait=False)
     turnOneWheel(-17,-3000)
 
-    """
-    straight(500)
-    straight(100,100)
-    wait(100)
-    smallMotorRight.run_angle(1000,-575,wait=False)
-    straight(-165)
-    smallMotorRight.run_angle(1000,-600,wait=False)
-    turnBothWheels(45,100)
-    smallMotorRight.run_angle(1000,-600,wait=False)
-    straight(282)
-    smallMotorRight.run_angle(1000,-600,wait=False)
-    turnBothWheels(-45,80)
-    straight(325,200)
-    smallMotorRight.run_angle(1000,1620)#Teamstation
-    straight(112,100)
-    smallMotorRight.run_angle(1000,-100)
-    straight(-112)
-    smallMotorRight.run_angle(1000,-540)
-    straight(30)
-    smallMotorRight.run_angle(1000,800)
-    straight(120)
-    smallMotorLeft.run_angle(120,280)#Ameisedrücken
-    wait(500)
-    smallMotorLeft.run_angle(-100,280)
-    smallMotorRight.run_angle(1000,-520)
-    wait(100)
-    smallMotorRight.run_angle(1000,900,wait=False)
-    turnOneWheel(-17,-3000)
-"""
        
     db.stop()
 
