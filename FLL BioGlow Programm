@@ -95,8 +95,8 @@ def roundFour():
     smallMotorLeft.run_angle(1000,170)
     straight(20)
     turnBothWheels(90)
-    straight(592,400,400)
-    #wait(200)
+    
+    #20wait(0)
     #straight(320,200,400)
     turnBothWheels(-15)
     wait(100)
