@@ -1,6 +1,6 @@
 from pybricks.hubs import PrimeHub
 from pybricks.pupdevices import Motor, ColorSensor
-from pybricks.parameters import Axis, Port, Color, Direction, Button, Side, Icon, Stop, 
+from pybricks.parameters import Axis, Port, Color, Direction, Button, Side, Icon
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
  
@@ -8,7 +8,7 @@ from pybricks.tools import wait
 
 motorLeft = Motor(Port.B, Direction.COUNTERCLOCKWISE)
 motorRight = Motor(Port.F, Direction.CLOCKWISE)
-
+ 
 smallMotorRight = Motor(Port.E)
 smallMotorLeft = Motor(Port.A)
 
@@ -30,6 +30,7 @@ db = DriveBase(motorLeft, motorRight, wheel_diameter=WHEEL_DIAMETER, axle_track=
 db.use_gyro(True)
 db.settings(1090,900,600,700)
 
+
 # Programmabbruch
 
 def show_error():
@@ -40,7 +41,7 @@ def show_error():
     
 #Fahrdefinitionen    
     
-def straight(distance, speed=1090, acc=900, wait=False,):
+def straight(distance, speed=1090,wait=False,):
     db.reset()
     db.settings(straight_speed=speed)
     db.straight(distance, wait=wait)
@@ -51,20 +52,17 @@ def straight(distance, speed=1090, acc=900, wait=False,):
             hub.display.icon(Icon.ARROW_UP)
             
 
-def turnBothWheels(angle, trys=0, speed=800, acc=700, wait=True):
+def turnBothWheels(angle, speed=800, wait=True):
     db.reset()
-    db.settings(turn_rate=speed, turn_acceleration=acc)
+    db.settings(turn_rate=speed)
     offset = -2 if angle > 0 else 2
     db.turn(angle + offset, wait=wait)
-    for i in range(trys):
-        error = angle - hub.imu.heading()
-        if abs(error) < 0.02:   
-            break
-        db.turn(error, wait=True)
-    hub.light.on(Color.BLUE)
+    
+   
+
 
     
-def turnOneWheel(angle,radius=124,speed=800,acc=700, wait=True):
+def turnOneWheel(angle,radius=124,speed=800, wait=True):
     db.reset()
     db.settings(turn_rate=speed)
     db.curve(radius,angle, wait=wait)
@@ -75,56 +73,148 @@ def turnOneWheel(angle,radius=124,speed=800,acc=700, wait=True):
 
 def roundOne(): 
     print("Round 1 executed")
-    straight(700)
-    turnBothWheels(180)
+    wait(100)
+    straight(500)
+    straight(60,600)#Autostation
+    straight(100,100)
+    wait(100)
+    smallMotorRight.run_angle(1000,-575,wait=False)
+    straight(-165)
+    smallMotorRight.run_angle(1000,-600,wait=False)
+    turnBothWheels(45,100)
+    smallMotorRight.run_angle(1000,-600,wait=False)
+    straight(278)
+    smallMotorRight.run_angle(1000,-600,wait=False)
+    turnBothWheels(-45.5,100)
+    straight(325,500)
+    smallMotorRight.run_angle(1000,1620)#Teamstation
+    straight(112)
+    smallMotorRight.run_angle(1000,-100)
+    straight(-112)
+    smallMotorRight.run_angle(1000,-540)
+    straight(30)
+    smallMotorRight.run_angle(1000,800)
+    straight(122)
+    smallMotorLeft.run_angle(120,302)#Ameisedrücken
+    wait(300)
+    smallMotorLeft.run_angle(-100,102)
+    smallMotorLeft.run_angle(1000,-200)
+    smallMotorRight.run_angle(1000,-520)
+    wait(100)
+    smallMotorRight.run_angle(1000,900,wait=False)
+    turnOneWheel(-17,-3000)
+
+    """
+    straight(500)
+    straight(100,100)
+    wait(100)
+    smallMotorRight.run_angle(1000,-575,wait=False)
+    straight(-165)
+    smallMotorRight.run_angle(1000,-600,wait=False)
+    turnBothWheels(45,100)
+    smallMotorRight.run_angle(1000,-600,wait=False)
+    straight(282)
+    smallMotorRight.run_angle(1000,-600,wait=False)
+    turnBothWheels(-45,80)
+    straight(325,200)
+    smallMotorRight.run_angle(1000,1620)#Teamstation
+    straight(112,100)
+    smallMotorRight.run_angle(1000,-100)
+    straight(-112)
+    smallMotorRight.run_angle(1000,-540)
+    straight(30)
+    smallMotorRight.run_angle(1000,800)
+    straight(120)
+    smallMotorLeft.run_angle(120,280)#Ameisedrücken
+    wait(500)
+    smallMotorLeft.run_angle(-100,280)
+    smallMotorRight.run_angle(1000,-520)
+    wait(100)
+    smallMotorRight.run_angle(1000,900,wait=False)
+    turnOneWheel(-17,-3000)
+"""
+       
     db.stop()
 
 def roundTwo(): 
     print("Round 2 executed")
+    straight(260)
+    turnBothWheels(40)
+    straight(430)
+    turnBothWheels(-40)
+    straight(280)
+    straight(60,200)
+    smallMotorRight.run_angle(1000,80)
+    smallMotorLeft.run_angle(600,600)
+    wait(100)
+    straight(-350)
+    turnBothWheels(40)
+    straight(-430)
+    turnBothWheels(-40)
+    straight(-270)
     
-
     db.stop()
     
 def roundThree(): 
     print("Round 3 executed")
-
+    straight(830)
+    turnBothWheels(-40,500)
+    straight(70)
+    wait(1500)
+    smallMotorLeft.run_angle(1000,-100)
+    straight(-350)
+    turnBothWheels(43)
+    straight(-276)
+    turnBothWheels(40)
+    straight(128,700)
+    #straight(-10,200)
+    smallMotorRight.run_angle(1000,720)
+    straight(-45)
+    smallMotorRight.run_angle(1090,800)
+    smallMotorRight.run_angle(1090,200,wait=False)
+    straight(-70,80)
+    straight(-380)
+    wait(10)
+    turnBothWheels(-45)
     db.stop()
 
 def roundFour(): 
     print("Round 4 executed")
-    smallMotorLeft.run_angle(1000,170)
-    straight(20)
-    turnBothWheels(90)
-    
-    #20wait(0)
-    #straight(320,200,400)
-    turnBothWheels(-15)
-    wait(100)
-    straight(45)
-    smallMotorRight.run_angle(700,150,wait=False)
-    turnOneWheel(-48,70,80)
     wait(200)
-    smallMotorRight.run_angle(700,-150,wait=False)
-    turnOneWheel(-58,-70,80)
-    straight(-140)
+    straight(47)
+    turnOneWheel(-90,-40)
+    smallMotorRight.run_angle(1000,-170,wait=False)
+    straight(666,150)
+    turnBothWheels(-15)
+    straight(40)
+    turnOneWheel(-18,150)
+    smallMotorLeft.run_angle(1000,-150)#aufklappen
+    straight(12,100)
+    turnBothWheels(-40)
+    smallMotorRight.run_angle(1000,100,wait=False)
+    turnBothWheels(40)
+    smallMotorRight.run_angle(1000,-100,wait=False)
+    turnOneWheel(-28,-124)
+    straight(-144)
     turnBothWheels(-90)
-    motorLeft.run_angle(1000,-55,wait=False)
-    motorRight.run_angle(1000,-55)
-    wait(500)
-    
-    straight(555)
-    wait(300)
+    smallMotorLeft.run_angle(1000,-150,wait=False)
+    straight(-60)#gegen die Wand fahren
+    wait(100)
+    straight(580)
     smallMotorRight.run_angle(1000,170,wait=False)
+    smallMotorLeft.run_angle(1000,-150,wait=False)
     turnBothWheels(90)
-    #straight(140,1000)
-    
-
-    """
-    turnBothWheels(-95)
-    straight(50)
-    turnBothWheels(95)
-    straight(-120)
-    """
+    straight(90,80)#Fenster reindrücken
+    straight(-40)
+    turnBothWheels(90.5)
+    straight(194)
+    turnBothWheels(-91)
+    straight(300,100)#Dach und Kompost
+    turnBothWheels(30)
+    straight(500)
+    smallMotorLeft.run_angle(1000,150,wait=False)
+    turnOneWheel(-30,600)
+    turnBothWheels(-90)
     db.stop()
 
 def roundFive(): 
@@ -138,17 +228,16 @@ def roundFive():
     smallMotorRight.run_angle(1000,130)
     smallMotorRight.run_angle(1000,-210,wait=False)
     straight(-20)
-    turnBothWheels(-17,10)
-    straight(370,200)
-    turnBothWheels(106.8,20)
-    straight(180,300)#Baumstütze  
-    straight(-8)
-    smallMotorLeft.run_angle(1000,-200)#Kugel reinwerfen
+    turnBothWheels(-17)
+    straight(375,200)
+    turnBothWheels(102)
+    straight(185,400)#Baumstütze  
+    straight(-13.5)
+    smallMotorLeft.run_angle(1090,-200)#Kugel reinwerfen
     smallMotorLeft.run_angle(1000,100,wait=False)
-    straight(-53,500)
+    straight(-67,500)
     wait(300)
-    turnBothWheels(95,5)
-    wait(500)
+    turnBothWheels(95)
     straight(300)#Probe mitnehmen
     turnBothWheels(-23)
     straight(350)
@@ -158,16 +247,21 @@ def roundFive():
     
 def roundSix():
     print("Round 6 executed")
-    straight(20)
-    turnBothWheels(-45)
-    straight(600)
-    turnBothWheels(45)
-    straight(250)
-    turnBothWheels(44)
-    straight(210)
+    wait(200)
+    smallMotorLeft.run_angle(1000,-200,wait=False)
+    straight(75)
+    turnOneWheel(88,-40,200)
+    straight(430,600)
     wait(100)
-    straight(70,100)
-    
+    straight(20)
+    smallMotorLeft.run_angle(1000,110)
+    straight(-30)
+    wait(100)
+    smallMotorLeft.run_angle(50,-170,wait=False)
+    smallMotorRight.run_angle(600,1450)
+    straight(-500)
+    wait(300)
+    turnOneWheel(88,100)
     db.stop()
 
 def roundSeven():
@@ -175,29 +269,26 @@ def roundSeven():
     wait(100)
     straight(30)
     wait(100)
-    turnBothWheels(-52,50)
+    turnBothWheels(-52)
     wait(300)
     smallMotorLeft.run_angle(1000,55,wait=False)
     straight(600)
     wait(100)
     smallMotorRight.run_angle(1000,-145)
     wait(100)
-    smallMotorRight.run_angle(200,70,wait=False)
+    smallMotorRight.run_angle(200,120,wait=False)
     straight(100)
-    turnBothWheels(50,20)
-    straight(140)
-    turnBothWheels(45,20)
-    straight(286)
+    turnBothWheels(51)
+    straight(144)#
+    turnBothWheels(45)
+    straight(292)#286
     wait(500)
-    turnBothWheels(7)
     smallMotorLeft.run_angle(1000,-55)
-    straight(67,60)#Ameisen reinfahren
-    turnBothWheels(8)
-    straight(10)
-    turnBothWheels(7)
-    smallMotorLeft.run_angle(1090,200)#Teamstation rüberklappen
+    wait(500)
+    turnOneWheel(8,500,10)
+    smallMotorLeft.run_angle(1090,130)#Teamstation rüberklappen
     
-    straight(-100)
+    straight(-115)
     turnBothWheels(-92)
     straight(-540)
     turnBothWheels(43)
